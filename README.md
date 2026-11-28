@@ -15,6 +15,38 @@ settings, release highlights, mirror speed tests, background downloads and tray 
 
 ## Recent Updates / 近期更新
 
+### v1.6.0
+
+**中文**
+
+- 外设电量同步上游 1.17 设备与修复；图钉改为直立造型；面板、极简 HUD 与胶囊的英文文案补齐。
+- 整机磁盘读写合计按物理盘去重，同一块盘上的多个分卷不再重复相加。
+- 工具页新增「检查电池健康度」：读取系统电池报告并显示上次健康度与日期，可加入托盘菜单；没有电池的机器置灰禁用。
+- 电源组新增「剩余时间」：不插电显示可用时间、插电未满显示充满还需，充满或读不到时不显示。
+- 悬浮面板锁定悬停时背景隐去、只保留一成读数；解锁高亮边框画到面板外侧，拖到屏幕边缘时面板本体贴边；拖动时操作侧栏（工具条）跟随更顺滑。
+
+**English**
+
+- Peripheral support syncs upstream 1.17 devices and fixes; the pin mark is now upright; panel, Minimal HUD and capsule copy is complete in both Chinese and English.
+- Machine-wide disk read/write totals are now counted once per physical disk instead of once per volume.
+- Tools gains a battery-health check that reads the system battery report and keeps the last health and date, optionally in the tray menu; disabled on machines without a battery.
+- The power group gains a time-left / time-to-full reading, hidden when full or unavailable.
+- A locked panel fades its background to reveal the desktop while the pointer rests on it; the unlocked rim is drawn outside the panel so the panel itself sits flush at screen edges; the action rail now tracks drags more smoothly.
+
+**Pro 中文**
+
+- 新增详情抽屉：托盘菜单或屏幕边触发条打开，干净边缘悬停充满辉光即弹出，接缝 / 任务栏边需停留后点击；可停靠四边、沿边拖动，拖离边缘后浮动并分别记住每块屏的位置；460 / 780 / 1060 与自动档，开合为 Dock 式动画。
+- 十类卡片（含核显与外设电量）按内容自适应高度、拖拽排序并在重启后保持；右键切换 1 分钟 / 5 分钟 / 本次会话图表窗口；可直接看到内存提交、缓存 / 分页池、磁盘读写与剩余空间、网络链路、逐核读数、会话统计与显示器 PNP 代码等。CPU 缓存与指令集、BIOS / 机箱、ACPI 热区、电池健康与剩余时间、显存频率与热点、磁盘队列 / 延迟、顶部进程等说明性读数已采集并格式化，但卡面说明行尚未绘制，当前不显示。
+- 设置 → 常规新增带 Pro 标记的「显示抽屉」开关；Standard 构建不编译抽屉代码，未激活的 Pro 点击开关会提示 Pro 专属功能。整机功耗估算区分笔记本与台式机；磁盘容量按资源管理器口径（二进制 + 截断）。
+- 新增分层采集日志（1 秒 3 天 → 5 分钟 30 天 → 1 小时 1 年 → 日聚合永久，默认不保存），支持占用显示、分层 CSV 的桌面 ZIP 导出、离线 HTML 分析报告与清空历史；抽屉会话卡显示帧率 / 1% Low 同图，另有功耗分项与主板风扇。
+
+**Pro English**
+
+- Pro adds the detail drawer: open it from the tray menu or the screen-edge trigger; a clean edge opens on the trigger's filled glow while seams and taskbar edges ask for a dwell-and-click. It docks to any edge, drags along it, detaches into a floating card and remembers its place per display; 460 / 780 / 1060 plus an automatic width, with a Dock-style pop.
+- Ten card types (including iGPU and peripheral battery) size to their content, drag-reorder and keep their order across restarts; right-click to switch the chart between 1 minute, 5 minutes and the session. Visible new rows cover memory commit, cache/paged pool, disk read/write and free space, network link speed, per-core readings, session counters and display PNP codes; the collected-but-undrawn notes (CPU caches, BIOS/chassis, ACPI zone, battery health, memory clock/hotspot, disk queue/latency, top processes) are not shown yet.
+- Settings → General gains a Pro-marked “Show drawer” switch; the Standard build compiles no drawer code, and an unlicensed Pro shows the Pro-feature notice when it is clicked. The system power estimate distinguishes laptops from desktops; disk capacities follow Explorer (binary, truncated).
+- Pro also adds tiered history logs (1 s for 3 days → 5 min for 30 days → 1 h for 1 year → daily forever, off by default) with storage usage, a desktop ZIP of per-resolution CSVs, an offline HTML report and clear-history; the drawer's session card plots FPS and 1% low together, with power breakdown and board fan speeds.
+
 ### v1.5.6
 
 **中文**
@@ -36,26 +68,6 @@ settings, release highlights, mirror speed tests, background downloads and tray 
 - Unified monitoring-page drag animations and interactions, and fixed incorrect or missing fan readings, skipped channels and unstable header names on some ITE / Nuvoton motherboards.
 - Expanded peripheral-battery icons to 14 device types, including smartwatches, webcams, smart-home devices, displays, trackers, health devices and generic Bluetooth, and redrew mouse and keyboard marks for small sizes.
 - Improved wireless-peripheral sleep and reconnect behaviour: short sleep periods keep the last reading instead of showing unknown or disappearing, and previous device levels return faster after launch.
-
-### v1.5.5
-
-**中文**
-
-- 新增联网北京时间、日期、亚秒精度与开机时长，覆盖卡片、极简 HUD、胶囊和任务栏，并修复动画期间时间暂停。
-- 新增悬浮窗与任务栏解锁侧栏，侧栏图标更直观，可直接拖动和缩放面板；Pro 任务栏面板也支持直接移动和缩放。
-- 新增托盘图标隐藏设置；应用内更新支持系统通知展示版本亮点和后台下载。
-- Pro 新增 CPU、显卡与机箱风扇监控，并修复部分 NVIDIA 驱动功耗不可读。
-- 修复网卡识别、设置能力状态、胶囊换行、极简 HUD 轻点、面板编辑态和设置退出确认等问题。
-- 优化重启和长时间休眠后的时间校验误报，减少无效安全事件。
-
-**English**
-
-- Added online Beijing time, date, sub-second precision and uptime across cards, Minimal HUD, capsule and taskbar modes, with animation-related clock stalls fixed.
-- Added a shared unlock rail with clearer icons for direct panel dragging and resizing; Pro taskbar panels can also be moved and resized directly.
-- Added a tray-icon hide option, release highlights in update notifications, and background optional downloads.
-- Pro: added CPU, GPU and chassis fan monitoring, and fixed unreadable power on some NVIDIA drivers.
-- Fixed adapter detection, capability-state sync, capsule wrapping, Minimal HUD clicks, panel edit state and Settings exit confirmation.
-- Reduced false time-check reports after reboot and long sleep.
 
 ---
 
@@ -93,8 +105,8 @@ For complete product information, visit the official website:
 | iGPU | Usage, shared-memory VRAM, frequency and power (Pro), with temperature derived from CPU temperature when no sensor exists / 核显使用率、共享内存显存、频率与功耗（Pro）；无独立温度传感器时按 CPU 温度推算 |
 | Memory | Usage, capacity, speed and modules / 内存占用、容量、速度及内存模块 |
 | Disk | Capacity, read/write speed, temperature and hardware information; SMART health & details when readable (Pro; NVMe requires Microsoft standard storage driver) / 容量、读写速度、温度及硬件信息；可读取时提供 SMART 健康度与属性详情（Pro；NVMe 需 Microsoft 标准存储驱动） |
-| Network | Real-time traffic per adapter, with IPv4/IPv6 details in the Hardware Information page / 按网卡显示实时速率；硬件信息页提供 IPv4/IPv6 明细 |
-| Battery | Status, capacity and health information / 电池状态、容量及健康信息 |
+| Network | Real-time traffic per adapter, negotiated link speed in the drawer and IPv4/IPv6 details in the Hardware Information page / 按网卡显示实时速率；抽屉显示协商链路速度；硬件信息页提供 IPv4/IPv6 明细 |
+| Battery | Status and capacity; design/full-charge capacity, health and time remaining are collected but their drawer note line is not drawn yet / 电池状态与容量；设计 / 满充容量、健康度与剩余时间已采集，抽屉说明行尚未绘制 |
 | Peripheral Battery | Bluetooth, classic Bluetooth and 2.4 GHz wireless device battery with 14 device-type icons, sleep/cache handling, and per-device name/icon, connection, visibility and ordering controls / 蓝牙、经典蓝牙与 2.4G 无线设备电量；14 类设备图标、休眠缓存，以及按设备控制名称 / 图标、连接方式、显示状态与顺序 |
 | System Power | Estimated total system power consumption (Pro) / 整机功耗估算（Pro） |
 | FPS | Foreground-application FPS, 1% Low and sparkline (Pro; requires administrator; ETW host starts only while FPS and at least one FPS detail are enabled) / 前台应用 FPS、1% Low 与迷你曲线（Pro；需管理员；仅 FPS 与至少一个 FPS 子项启用期间启动 ETW Host） |
@@ -107,8 +119,8 @@ For complete product information, visit the official website:
 - Real-time performance data at a glance  
   一眼查看整机实时性能状态
 
-- Card, capsule, taskbar (Pro) and Minimal HUD (both editions) display modes<br>
-  卡片、胶囊、任务栏（Pro）与极简 HUD（两版均可用）四种显示模式
+- Card, capsule, taskbar and detail drawer (Pro) and Minimal HUD (both editions) display modes<br>
+  卡片、胶囊、任务栏与详情抽屉（Pro）以及极简 HUD（两版均可用）显示模式
 
 - Minimal HUD stays on one row with up to three pinned hardware items and rotates the rest every five seconds; click to expand<br>
   极简 HUD 单行显示，最多固定 3 个硬件，其余项目每 5 秒轮播；点击即可展开
@@ -184,6 +196,8 @@ StatViewer Pro unlocks advanced monitoring and customization features.
 | Device authorization migration / 设备授权迁移 | — | ✓ |
 | In-app updates / 应用内更新（测速、亮点、后台下载、托盘提醒） | — | ✓ |
 | Card layout / 卡片布局 | ✓ | ✓ |
+| Detail drawer / 详情抽屉（贴边触发、浮动、三档布局、卡片排序） | — | ✓ |
+| Tiered history logs / 分层采集日志（保留时间、ZIP 导出、离线报告） | — | ✓ |
 | Minimal HUD / 极简 HUD | ✓ | ✓ |
 | Capsule layout / 胶囊布局 | — | ✓ |
 | Taskbar panel with smart placement / 任务栏模式与智能避让 | — | ✓ |
@@ -323,15 +337,15 @@ For complete privacy details, please refer to the official privacy policy.
 
 ### StatViewer Pro
 
-**Latest Release / 最新版本：`v1.5.6`**
+**Latest Release / 最新版本：`v1.6.0`**
 
 | Edition / 版本 | Format / 格式 | Architecture / 架构 | GitHub | Gitee |
 |---|---|---|---|---|
-| Installer / 安装版 | NSIS | x64 | [Download](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/StatViewer-Pro-installer-v1.5.6-x64.exe) | [Download](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.5.6/StatViewer-Pro-installer-v1.5.6-x64.exe) |
-| Installer / 安装版 | MSI | x64 | [Download](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/StatViewer-Pro-installer-v1.5.6-x64.msi) | [Download](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.5.6/StatViewer-Pro-installer-v1.5.6-x64.msi) |
-| Portable / 便携版 | ZIP | x64 | [Download](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/StatViewer-Pro-portable-v1.5.6-x64.zip) | [Download](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.5.6/StatViewer-Pro-portable-v1.5.6-x64.zip) |
+| Installer / 安装版 | NSIS | x64 | [Download](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/StatViewer-Pro-installer-v1.6.0-x64.exe) | [Download](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.6.0/StatViewer-Pro-installer-v1.6.0-x64.exe) |
+| Installer / 安装版 | MSI | x64 | [Download](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/StatViewer-Pro-installer-v1.6.0-x64.msi) | [Download](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.6.0/StatViewer-Pro-installer-v1.6.0-x64.msi) |
+| Portable / 便携版 | ZIP | x64 | [Download](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/StatViewer-Pro-portable-v1.6.0-x64.zip) | [Download](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.6.0/StatViewer-Pro-portable-v1.6.0-x64.zip) |
 
-**SHA256 Checksums / SHA256 校验文件：** [GitHub](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/SHA256SUMS-Pro.txt) · [Gitee](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.5.6/SHA256SUMS-Pro.txt)
+**SHA256 Checksums / SHA256 校验文件：** [GitHub](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/SHA256SUMS-Pro.txt) · [Gitee](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.6.0/SHA256SUMS-Pro.txt)
 
 ### Verify Downloads / 校验下载
 
@@ -340,7 +354,7 @@ Each public Pro package has an accompanying `.sha256` file, and all hashes are a
 每个公开 Pro 安装包都附带 `.sha256` 文件，所有哈希也会汇总到 `SHA256SUMS-Pro.txt`。可使用 PowerShell 计算下载文件的哈希并与官方校验文件对比；哈希一致即可确认该文件与官方仓库公开发布的文件相同，与下载渠道无关。
 
 ```powershell
-Get-FileHash .\StatViewer-Pro-installer-v1.5.6-x64.exe -Algorithm SHA256
+Get-FileHash .\StatViewer-Pro-installer-v1.6.0-x64.exe -Algorithm SHA256
 ```
 
 > This repository provides the official public releases of **StatViewer Pro**.
