@@ -15,6 +15,46 @@ settings, release highlights, mirror speed tests, background downloads and tray 
 
 ## Recent Updates / 近期更新
 
+### v1.6.1
+
+**中文**
+
+- 外设电量兼容更多鼠标、键盘、耳机与手柄型号，补齐共享接收器与有线 / 2.4G 双身份读取，修正共享接收器与共享 VID/PID 设备的电量显示。
+- 外设电量低于 20% / 10% / 5% / 3% 时通过系统通知提醒；极简 HUD 轮播同步显示外设电量，最多两台。
+- Windows 性能计数器整体失效时，显卡占用 / 显存、磁盘读写与 CPU 频率不再误显示为 0，读不到即不显示。
+- 贴右的面板与胶囊改为随内容向左生长；面板位置按锚边保存，重启后不再漂移。
+- 应用图标统一加 TopUtils 角标（托盘、exe、安装包与商店），更新提示橙点移到右上。
+
+**English**
+
+- Peripheral battery support covers more mice, keyboards, headsets and controllers, with shared-receiver and wired/2.4G dual-identity readings, and fixes battery display on shared receivers and shared VID/PID devices.
+- Low-battery notifications at 20% / 10% / 5% / 3%; Minimal HUD rotation now includes peripheral battery, showing up to two devices.
+- When Windows performance counters fail, GPU usage/VRAM, disk throughput and CPU frequency are no longer shown as 0 — unavailable readings are hidden.
+- Right-anchored panels and capsules now grow leftwards; panel placement is stored per anchored edge, so it no longer drifts after a restart.
+- App icons carry the TopUtils corner badge across the tray, executable, installers and Store, with the update dot moved to the top right.
+
+**Pro 中文**
+
+- 详情抽屉新增「进程」卡：按 CPU / 内存 / 显卡 / 磁盘 / 网络展示占用最高的 10 个进程并可跳转任务管理器；行按程序聚合，显示程序名、图标与成员数，读数与任务管理器口径一致。
+- 优化抽屉面板采集及绘制规则；帧率与进程卡采集合并为一个后台进程，抽屉关闭后释放窗口资源。
+- 宽屏抽屉支持三列自由排布，卡片可拖到任意列、任意行，进程卡可选 1 列 / 2 列 / 全宽；新增 1x / 1.2x / 1.5x 快捷缩放。
+- 抽屉恒置顶；多显示器重装或改名后回到原屏幕；主板型号最多 12 字符；圆角外阴影不再被裁成直角。
+- Intel 核显频率改由 Intel 官方控制库读取，空闲时也能显示；修正主板风扇偶发的五万转异常读数。
+- 设置 → 监控的处理器组读数全空时，说明缺 PawnIO 驱动还是管理员权限。
+- 外设胶囊名称、图标与电量恢复一致不透明度，关闭名称时保留类型图标。
+- 优化内存占用：本体约 20MB，FPS / 进程卡采集进程约 33MB。
+
+**Pro English**
+
+- The detail drawer gains a process card: top 10 processes by CPU / memory / GPU / disk / network with Task Manager hand-off; rows group by program with names, icons and member counts, matching Task Manager figures.
+- Drawer collection and drawing are streamlined; frame-rate and process-card collection share one background process, and the drawer releases its window resources on close.
+- The wide drawer supports a free three-column layout with one-lane / two-lane / full-width process-card spans and 1x / 1.2x / 1.5x quick zoom.
+- The drawer stays always on top; multi-display placement survives reinstalls and display renames; the board model is limited to 12 characters; the shadow no longer clips outside rounded corners.
+- Intel iGPU frequency now appears while idle via Intel's own control library; a spurious fan reading in the tens of thousands of RPM is fixed.
+- The processor group explains whether PawnIO or administrator rights are missing.
+- Capsule and taskbar peripheral icons keep consistent opacity and sizing, keeping the type icon when names are hidden.
+- Memory use is lower: about 20MB for the main body and about 33MB for the FPS / process-card collection process.
+
 ### v1.6.0
 
 **中文**
@@ -46,28 +86,6 @@ settings, release highlights, mirror speed tests, background downloads and tray 
 - Ten card types (including iGPU and peripheral battery) size to their content, drag-reorder and keep their order across restarts; right-click to switch the chart between 1 minute, 5 minutes and the session. Visible new rows cover memory commit, cache/paged pool, disk read/write and free space, network link speed, per-core readings, session counters and display PNP codes; the collected-but-undrawn notes (CPU caches, BIOS/chassis, ACPI zone, battery health, memory clock/hotspot, disk queue/latency, top processes) are not shown yet.
 - Settings → General gains a Pro-marked “Show drawer” switch; the Standard build compiles no drawer code, and an unlicensed Pro shows the Pro-feature notice when it is clicked. The system power estimate distinguishes laptops from desktops; disk capacities follow Explorer (binary, truncated).
 - Pro also adds tiered history logs (1 s for 3 days → 5 min for 30 days → 1 h for 1 year → daily forever, off by default) with storage usage, a desktop ZIP of per-resolution CSVs, an offline HTML report and clear-history; the drawer's session card plots FPS and 1% low together, with power breakdown and board fan speeds.
-
-### v1.5.6
-
-**中文**
-
-- 新增外设电量监控，支持蓝牙、经典蓝牙和 2.4G 无线鼠标、键盘、耳机等设备；离线或读不到电量的设备不显示。
-- 设置 → 监控新增外设电量组，可逐设备切换完整名称 / 类型图标、连接方式和是否显示，并直接拖拽排序。
-- 面板将多台外设合并到同一行，使用与 CPU 明细相同的圆点分隔；隐藏名称时显示对应设备类型图标。
-- 硬件信息中心新增逐物理核心状态表，显示核心占用、频率、可用功耗与温度。
-- 统一监控页拖拽动画与交互，并修正部分 ITE / Nuvoton 主板风扇转速、通道缺失和接口名称不稳定问题。
-- 外设电量图标扩展为 14 类，新增智能手表、摄像头、智能家居、显示器 / TV、追踪器、健康设备和通用蓝牙；重绘鼠标、键盘等图标，提升小尺寸辨识度。
-- 改善无线外设休眠与重连体验：键鼠短暂休眠时保留上次电量，避免频繁显示未知或下线；应用启动时更快恢复上次设备电量。
-
-**English**
-
-- Added peripheral-battery monitoring for Bluetooth, classic Bluetooth and 2.4 GHz wireless mice, keyboards and headsets; offline devices or devices without a readable level are hidden.
-- Added per-device controls in Settings → Monitoring for full name or type icon, connection type and panel visibility, plus direct drag-to-reorder.
-- The panel now shares one row for all visible peripherals and uses the same round separator as CPU details; hiding a name switches to the matching device-type icon.
-- Added a per-physical-core status table to the hardware centre, with usage, clock, available power and temperature.
-- Unified monitoring-page drag animations and interactions, and fixed incorrect or missing fan readings, skipped channels and unstable header names on some ITE / Nuvoton motherboards.
-- Expanded peripheral-battery icons to 14 device types, including smartwatches, webcams, smart-home devices, displays, trackers, health devices and generic Bluetooth, and redrew mouse and keyboard marks for small sizes.
-- Improved wireless-peripheral sleep and reconnect behaviour: short sleep periods keep the last reading instead of showing unknown or disappearing, and previous device levels return faster after launch.
 
 ---
 
@@ -337,15 +355,15 @@ For complete privacy details, please refer to the official privacy policy.
 
 ### StatViewer Pro
 
-**Latest Release / 最新版本：`v1.6.0`**
+**Latest Release / 最新版本：`v1.6.1`**
 
 | Edition / 版本 | Format / 格式 | Architecture / 架构 | GitHub | Gitee |
 |---|---|---|---|---|
-| Installer / 安装版 | NSIS | x64 | [Download](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/StatViewer-Pro-installer-v1.6.0-x64.exe) | [Download](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.6.0/StatViewer-Pro-installer-v1.6.0-x64.exe) |
-| Installer / 安装版 | MSI | x64 | [Download](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/StatViewer-Pro-installer-v1.6.0-x64.msi) | [Download](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.6.0/StatViewer-Pro-installer-v1.6.0-x64.msi) |
-| Portable / 便携版 | ZIP | x64 | [Download](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/StatViewer-Pro-portable-v1.6.0-x64.zip) | [Download](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.6.0/StatViewer-Pro-portable-v1.6.0-x64.zip) |
+| Installer / 安装版 | NSIS | x64 | [Download](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/StatViewer-Pro-installer-v1.6.1-x64.exe) | [Download](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.6.1/StatViewer-Pro-installer-v1.6.1-x64.exe) |
+| Installer / 安装版 | MSI | x64 | [Download](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/StatViewer-Pro-installer-v1.6.1-x64.msi) | [Download](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.6.1/StatViewer-Pro-installer-v1.6.1-x64.msi) |
+| Portable / 便携版 | ZIP | x64 | [Download](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/StatViewer-Pro-portable-v1.6.1-x64.zip) | [Download](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.6.1/StatViewer-Pro-portable-v1.6.1-x64.zip) |
 
-**SHA256 Checksums / SHA256 校验文件：** [GitHub](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/SHA256SUMS-Pro.txt) · [Gitee](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.6.0/SHA256SUMS-Pro.txt)
+**SHA256 Checksums / SHA256 校验文件：** [GitHub](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/SHA256SUMS-Pro.txt) · [Gitee](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.6.1/SHA256SUMS-Pro.txt)
 
 ### Verify Downloads / 校验下载
 
@@ -354,7 +372,7 @@ Each public Pro package has an accompanying `.sha256` file, and all hashes are a
 每个公开 Pro 安装包都附带 `.sha256` 文件，所有哈希也会汇总到 `SHA256SUMS-Pro.txt`。可使用 PowerShell 计算下载文件的哈希并与官方校验文件对比；哈希一致即可确认该文件与官方仓库公开发布的文件相同，与下载渠道无关。
 
 ```powershell
-Get-FileHash .\StatViewer-Pro-installer-v1.6.0-x64.exe -Algorithm SHA256
+Get-FileHash .\StatViewer-Pro-installer-v1.6.1-x64.exe -Algorithm SHA256
 ```
 
 > This repository provides the official public releases of **StatViewer Pro**.
@@ -435,6 +453,10 @@ Complete release history and changelogs are available here:
 StatViewer is an independent Windows application developed by two developers: [Kris](https://github.com/KrisShin) and [Elyven](https://github.com/liuyashoot).
 
 StatViewer 是一款独立开发的 Windows 应用程序,由 [Kris](https://github.com/KrisShin) 与 [Elyven](https://github.com/liuyashoot) 两人共同开发。
+
+StatViewer is part of [TopUtils](https://toputils.top).
+
+StatViewer 是 [TopUtils · 顶尖工具](https://toputils.top) 工具集的一员。
 
 **StatViewer Standard and StatViewer Pro are two editions of the same product,
 distributed through different channels with different feature sets.**
