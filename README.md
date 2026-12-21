@@ -15,6 +15,30 @@ settings, release highlights, mirror speed tests, background downloads and tray 
 
 ## Recent Updates / 近期更新
 
+### v1.6.2
+
+**中文**
+
+- 外设电量进一步扩充上游新适配型号，新增与扩展更多鼠标、键盘、耳机、手柄与麦克风接收器，补齐共享接收器多设备读取与充电 / 满电读数。
+- 悬浮窗背景不透明度下限放开到 0，可完全隐藏背景；文字不透明度下限调整为 15%，避免文字被完全隐藏；面板内描边随背景不透明度一起淡出，拉到 0 时不再残留轮廓线。
+- 亮背景自动适配改用新的亮度判定与滞回，混色桌面与黑白切换识别更准、响应更快；亮暗自动切换加入 240 ms 交叉淡入过渡，拖动或缩放期间不闪烁。
+- 修复设置页保存诊断日志时卡死、弹窗只显示部分边框的问题；设置窗内的模态弹窗改为当前帧绘制完成后再打开，不再出现半截弹窗。
+
+**English**
+
+- Expanded peripheral-battery support with more adapted upstream models across mice, keyboards, headsets, controllers and microphone receivers, including shared-receiver multi-device and charging / full-charge readings.
+- Panel background opacity can now go down to 0 to hide the background completely, while text opacity stops at 15% so text cannot be hidden entirely; the inner border fades with the background opacity, leaving no outline at 0.
+- Bright-background adaptation uses a new luminance verdict and hysteresis for more accurate, faster light/dark switching on mixed desktops; automatic theme changes now crossfade over 240 ms without flickering while dragging or resizing.
+- Fixed a Settings freeze when saving diagnostic logs and half-drawn dialogs; modal dialogs triggered from Settings now open after the current frame is presented.
+
+**Pro 中文**
+
+- 修复 Pro 用户离线较久或账号会话过期后可能意外掉激活、需要等待重启才能恢复的问题；联网校验发现未激活时会保留可恢复的许可并立即尝试自动恢复。
+
+**Pro English**
+
+- Fixed Pro activation unexpectedly dropping after long offline periods or an expired account session, which could require waiting for a restart; online checks that find the licence inactive now keep the recoverable licence and immediately try to restore it.
+
 ### v1.6.1
 
 **中文**
@@ -54,38 +78,6 @@ settings, release highlights, mirror speed tests, background downloads and tray 
 - The processor group explains whether PawnIO or administrator rights are missing.
 - Capsule and taskbar peripheral icons keep consistent opacity and sizing, keeping the type icon when names are hidden.
 - Memory use is lower: about 20MB for the main body and about 33MB for the FPS / process-card collection process.
-
-### v1.6.0
-
-**中文**
-
-- 外设电量同步上游 1.17 设备与修复；图钉改为直立造型；面板、极简 HUD 与胶囊的英文文案补齐。
-- 整机磁盘读写合计按物理盘去重，同一块盘上的多个分卷不再重复相加。
-- 工具页新增「检查电池健康度」：读取系统电池报告并显示上次健康度与日期，可加入托盘菜单；没有电池的机器置灰禁用。
-- 电源组新增「剩余时间」：不插电显示可用时间、插电未满显示充满还需，充满或读不到时不显示。
-- 悬浮面板锁定悬停时背景隐去、只保留一成读数；解锁高亮边框画到面板外侧，拖到屏幕边缘时面板本体贴边；拖动时操作侧栏（工具条）跟随更顺滑。
-
-**English**
-
-- Peripheral support syncs upstream 1.17 devices and fixes; the pin mark is now upright; panel, Minimal HUD and capsule copy is complete in both Chinese and English.
-- Machine-wide disk read/write totals are now counted once per physical disk instead of once per volume.
-- Tools gains a battery-health check that reads the system battery report and keeps the last health and date, optionally in the tray menu; disabled on machines without a battery.
-- The power group gains a time-left / time-to-full reading, hidden when full or unavailable.
-- A locked panel fades its background to reveal the desktop while the pointer rests on it; the unlocked rim is drawn outside the panel so the panel itself sits flush at screen edges; the action rail now tracks drags more smoothly.
-
-**Pro 中文**
-
-- 新增详情抽屉：托盘菜单或屏幕边触发条打开，干净边缘悬停充满辉光即弹出，接缝 / 任务栏边需停留后点击；可停靠四边、沿边拖动，拖离边缘后浮动并分别记住每块屏的位置；460 / 780 / 1060 与自动档，开合为 Dock 式动画。
-- 十类卡片（含核显与外设电量）按内容自适应高度、拖拽排序并在重启后保持；右键切换 1 分钟 / 5 分钟 / 本次会话图表窗口；可直接看到内存提交、缓存 / 分页池、磁盘读写与剩余空间、网络链路、逐核读数、会话统计与显示器 PNP 代码等。CPU 缓存与指令集、BIOS / 机箱、ACPI 热区、电池健康与剩余时间、显存频率与热点、磁盘队列 / 延迟、顶部进程等说明性读数已采集并格式化，但卡面说明行尚未绘制，当前不显示。
-- 设置 → 常规新增带 Pro 标记的「显示抽屉」开关；Standard 构建不编译抽屉代码，未激活的 Pro 点击开关会提示 Pro 专属功能。整机功耗估算区分笔记本与台式机；磁盘容量按资源管理器口径（二进制 + 截断）。
-- 新增分层采集日志（1 秒 3 天 → 5 分钟 30 天 → 1 小时 1 年 → 日聚合永久，默认不保存），支持占用显示、分层 CSV 的桌面 ZIP 导出、离线 HTML 分析报告与清空历史；抽屉会话卡显示帧率 / 1% Low 同图，另有功耗分项与主板风扇。
-
-**Pro English**
-
-- Pro adds the detail drawer: open it from the tray menu or the screen-edge trigger; a clean edge opens on the trigger's filled glow while seams and taskbar edges ask for a dwell-and-click. It docks to any edge, drags along it, detaches into a floating card and remembers its place per display; 460 / 780 / 1060 plus an automatic width, with a Dock-style pop.
-- Ten card types (including iGPU and peripheral battery) size to their content, drag-reorder and keep their order across restarts; right-click to switch the chart between 1 minute, 5 minutes and the session. Visible new rows cover memory commit, cache/paged pool, disk read/write and free space, network link speed, per-core readings, session counters and display PNP codes; the collected-but-undrawn notes (CPU caches, BIOS/chassis, ACPI zone, battery health, memory clock/hotspot, disk queue/latency, top processes) are not shown yet.
-- Settings → General gains a Pro-marked “Show drawer” switch; the Standard build compiles no drawer code, and an unlicensed Pro shows the Pro-feature notice when it is clicked. The system power estimate distinguishes laptops from desktops; disk capacities follow Explorer (binary, truncated).
-- Pro also adds tiered history logs (1 s for 3 days → 5 min for 30 days → 1 h for 1 year → daily forever, off by default) with storage usage, a desktop ZIP of per-resolution CSVs, an offline HTML report and clear-history; the drawer's session card plots FPS and 1% low together, with power breakdown and board fan speeds.
 
 ---
 
@@ -355,15 +347,15 @@ For complete privacy details, please refer to the official privacy policy.
 
 ### StatViewer Pro
 
-**Latest Release / 最新版本：`v1.6.1`**
+**Latest Release / 最新版本：`v1.6.2`**
 
 | Edition / 版本 | Format / 格式 | Architecture / 架构 | GitHub | Gitee |
 |---|---|---|---|---|
-| Installer / 安装版 | NSIS | x64 | [Download](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/StatViewer-Pro-installer-v1.6.1-x64.exe) | [Download](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.6.1/StatViewer-Pro-installer-v1.6.1-x64.exe) |
-| Installer / 安装版 | MSI | x64 | [Download](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/StatViewer-Pro-installer-v1.6.1-x64.msi) | [Download](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.6.1/StatViewer-Pro-installer-v1.6.1-x64.msi) |
-| Portable / 便携版 | ZIP | x64 | [Download](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/StatViewer-Pro-portable-v1.6.1-x64.zip) | [Download](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.6.1/StatViewer-Pro-portable-v1.6.1-x64.zip) |
+| Installer / 安装版 | NSIS | x64 | [Download](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/StatViewer-Pro-installer-v1.6.2-x64.exe) | [Download](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.6.2/StatViewer-Pro-installer-v1.6.2-x64.exe) |
+| Installer / 安装版 | MSI | x64 | [Download](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/StatViewer-Pro-installer-v1.6.2-x64.msi) | [Download](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.6.2/StatViewer-Pro-installer-v1.6.2-x64.msi) |
+| Portable / 便携版 | ZIP | x64 | [Download](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/StatViewer-Pro-portable-v1.6.2-x64.zip) | [Download](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.6.2/StatViewer-Pro-portable-v1.6.2-x64.zip) |
 
-**SHA256 Checksums / SHA256 校验文件：** [GitHub](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/SHA256SUMS-Pro.txt) · [Gitee](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.6.1/SHA256SUMS-Pro.txt)
+**SHA256 Checksums / SHA256 校验文件：** [GitHub](https://github.com/KrisShin/StatViewer-Releases/releases/latest/download/SHA256SUMS-Pro.txt) · [Gitee](https://gitee.com/KrisShin/stat-viewer-releases/releases/download/v1.6.2/SHA256SUMS-Pro.txt)
 
 ### Verify Downloads / 校验下载
 
@@ -372,7 +364,7 @@ Each public Pro package has an accompanying `.sha256` file, and all hashes are a
 每个公开 Pro 安装包都附带 `.sha256` 文件，所有哈希也会汇总到 `SHA256SUMS-Pro.txt`。可使用 PowerShell 计算下载文件的哈希并与官方校验文件对比；哈希一致即可确认该文件与官方仓库公开发布的文件相同，与下载渠道无关。
 
 ```powershell
-Get-FileHash .\StatViewer-Pro-installer-v1.6.1-x64.exe -Algorithm SHA256
+Get-FileHash .\StatViewer-Pro-installer-v1.6.2-x64.exe -Algorithm SHA256
 ```
 
 > This repository provides the official public releases of **StatViewer Pro**.
